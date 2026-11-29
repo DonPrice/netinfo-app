@@ -148,21 +148,26 @@
 
 <div class="content">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 23 November 2026</p>
+    <p class="updated">Last updated: 26 November 2026</p>
 
     <div class="highlight">
         <p><strong>Summary:</strong> NetInfo has no servers and does not collect any personal data. Your browsing activity never leaves your device. To show your public IP address and ISP, and to name the networks along a traced route, NetInfo makes lookup requests to the third-party services listed below.</p>
     </div>
 
     <h2>What NetInfo does</h2>
-    <p>NetInfo is a Safari browser extension for macOS that displays technical networking information about the website currently open in your browser tab, including IP address, TLS version, certificate details, HTTP protocol, and connection timing metrics.</p>
+    <p>NetInfo is a browser extension for macOS — for Safari, and for Chrome, Edge, Brave and Arc — that displays technical networking information about the website currently open in your browser tab, including IP address, TLS version, certificate details, HTTP protocol, and connection timing metrics.</p>
     <p>To do this, NetInfo itself contacts the website you are viewing: one HEAD request for headers and timings, a short IPv4 and IPv6 connection test to compare the two, and a request for the site's public <code>/.well-known/security.txt</code> file. These go only to the site already open in your tab. NetInfo does not send or store cookies from these requests; it reads only cookie names and flags, never their values.</p>
     <p>NetInfo also includes an optional menu bar item, desktop widgets, and a Control Center control that show your Mac's hostname, its local and public IP addresses, your ISP, and the response time to endpoints you choose. When one of those endpoints stops responding, or when you ask, the menu bar item can trace the network route to it to show where the connection broke. The app keeps a 7-day history of those results, can show notifications you turn on, and offers Shortcuts actions.</p>
+
+    <h2>Chrome and other Chromium browsers</h2>
+    <p>The NetInfo extension for Chrome, Edge, Brave and Arc works only together with the NetInfo app on your Mac. When you open its popup, the extension passes the address of the current tab to the NetInfo app through the browser's native messaging channel, which stays on your Mac. The app then runs exactly the same checks as the Safari extension (described above and below) and returns the results to the popup. The extension makes no network requests of its own and sends nothing to us.</p>
+    <p>The extension asks for three permissions: access to the active tab only when you click its toolbar button (to read the tab's address and any security policies set in the page's HTML), and permission to talk to the NetInfo app. It cannot read other tabs or your browsing history.</p>
+    <p>To connect a browser, the NetInfo app asks you to choose your Mac's Application Support folder, then writes a small configuration file into each installed browser's <code>NativeMessagingHosts</code> folder that tells the browser where the NetInfo helper is. It reads and writes nothing else there. The helper records the time it was last used, on your Mac only, so the app can show that the browser is connected.</p>
 
     <h2>Data we collect</h2>
     <p>NetInfo collects <strong>no personal data</strong>. Specifically:</p>
     <ul>
-        <li>We do not collect your browsing history</li>
+        <li>We do not collect your browsing history, in Safari or any other browser</li>
         <li>We do not store any information about the websites you visit</li>
         <li>We do not collect or store your IP address (see Third-party services for the lookups that reveal it)</li>
         <li>We do not use cookies or any tracking technologies</li>
@@ -171,7 +176,7 @@
     </ul>
 
     <h2>Third-party services</h2>
-    <p>NetInfo uses the <a href="https://ipapi.co" target="_blank" rel="noopener noreferrer">ipapi.co<span class="sr-only"> (opens in a new window)</span></a> API to look up ASN and ISP information for a website's IP address. When you open the NetInfo popup on a website, the IP address of that website's server is sent to ipapi.co to retrieve provider information.</p>
+    <p>NetInfo uses the <a href="https://ipapi.co" target="_blank" rel="noopener noreferrer">ipapi.co<span class="sr-only"> (opens in a new window)</span></a> API to look up ASN and ISP information for a website's IP address. When you open the NetInfo popup on a website (in any browser), the IP address of that website's server is sent to ipapi.co to retrieve provider information.</p>
     <p>Please refer to <a href="https://ipapi.co/privacy/" target="_blank" rel="noopener noreferrer">ipapi.co's Privacy Policy<span class="sr-only"> (opens in a new window)</span></a> for details on how they handle API requests.</p>
     <p>The menu bar item, widgets, and Control Center control find your public IP address by requesting it from <a href="https://www.ipify.org" target="_blank" rel="noopener noreferrer">ipify<span class="sr-only"> (opens in a new window)</span></a> (api.ipify.org and api6.ipify.org). As with any internet request, ipify sees your public IP address when it answers. NetInfo then sends your public IP address to ipapi.co to look up your ISP — only when the address changes, not on every check.</p>
     <p>Response-time tests connect to the endpoints you configure in NetInfo's settings (by default, Cloudflare's 1.1.1.1). A TCP test opens and immediately closes a connection without sending any data; an HTTP test sends a single HEAD request; a DNS test sends one DNS query to the resolver you enter; a ping test sends one ICMP echo request.</p>
@@ -186,7 +191,7 @@
     <p>To power the widgets, NetInfo keeps a small amount of data on your Mac only: a summary of the last website you inspected (its hostname, server IP address, protocol, TLS version, and timings), your current network details, recent traceroute results (the routers on the path and their networks), and your certificate watchlist with its latest results. NetInfo also reads the DNS server addresses your Mac is using to display them; they are not sent anywhere. This data stays in NetInfo's own storage on your device and is replaced as new results arrive. It is never sent to us — we have no servers.</p>
     <p><strong>History.</strong> To chart response times and outages, NetInfo keeps up to 7 days of per-minute results for each endpoint (fastest, average and slowest time, and how many checks failed), the outages it detected with their traceroutes, and a log of network events: VPN connecting or disconnecting, your public IP address or ISP changing, switching networks (including your local IP address), DNS servers changing, and your Mac sleeping and waking. Anything older than 7 days is deleted automatically. History stays on your Mac; it leaves only if you choose Copy to export it to the clipboard.</p>
     <p><strong>Notifications.</strong> Notifications are off until you turn on a type in Settings, and macOS asks for your permission first. They are created on your Mac from NetInfo's own checks and delivered by macOS; nothing is sent to us or any other service to produce them.</p>
-    <p><strong>CDN detection.</strong> The Safari popup works out which CDN served a page from the response headers of the request it already makes, and from the network (ASN) already looked up for the server's IP address. No extra requests are made for it.</p>
+    <p><strong>CDN detection.</strong> The popup works out which CDN served a page from the response headers of the request it already makes, and from the network (ASN) already looked up for the server's IP address. No extra requests are made for it.</p>
 
     <h2>Children's privacy</h2>
     <p>NetInfo does not knowingly collect data from anyone, including children under the age of 13.</p>
