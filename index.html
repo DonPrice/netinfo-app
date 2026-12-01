@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NetInfo — TLS, DNS & HTTP Inspector for Safari</title>
-    <meta name="description" content="A Safari extension that shows the TLS version, certificate chain, security headers, CORS policy, IP, ASN and connection timings for the page you're on — plus a menu bar item, widgets and a Control Center control for your own connection's IPs and latency.">
+    <title>NetInfo — TLS, DNS & HTTP Inspector for Safari and Chrome</title>
+    <meta name="description" content="A Safari and Chrome extension that shows the TLS version, certificate chain, security headers, CORS policy, IP, ASN and connection timings for the page you're on — plus a menu bar item, widgets and a Control Center control for your own connection's IPs and latency.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="NetInfo — TLS, DNS & HTTP Inspector for Safari">
+    <meta property="og:title" content="NetInfo — TLS, DNS & HTTP Inspector for Safari and Chrome">
     <meta property="og:description" content="See the network and security details you'd normally dig for in cURL or Web Inspector, in one click.">
     <meta property="og:image" content="icon.png">
     <meta name="twitter:card" content="summary">
@@ -340,7 +340,7 @@
 <section class="hero">
     <img class="hero-icon" src="icon.png" width="120" height="120" alt="">
     <h1>NetInfo</h1>
-    <p>The TLS, DNS & HTTP inspector for Safari — see the network and security details you'd normally dig for in cURL, Web Inspector, or a CORS tester, in one click. Built-in explanations mean you don't need to already know what HSTS or CSP means.</p>
+    <p>The TLS, DNS & HTTP inspector for Safari, Chrome, Edge, Brave and Arc — see the network and security details you'd normally dig for in cURL, Web Inspector, or a CORS tester, in one click. Built-in explanations mean you don't need to already know what HSTS or CSP means.</p>
     <p>And it watches your own connection too, from the menu bar, desktop widgets, and Control Center.</p>
     <a class="btn" href="https://apps.apple.com/us/app/netinfo/id6774798311">View on the Mac App Store</a>
 </section>
@@ -474,11 +474,29 @@
     </div>
 </section>
 
+<!-- CHROMIUM (1.8) -->
+<section class="features">
+    <h2>Now in Chrome, Edge, Brave and Arc</h2>
+    <p class="subtitle">New in 1.8: the same popup, in your other browsers.</p>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="icon">🧭</div>
+            <h3>One App, Every Browser</h3>
+            <p>Install the free NetInfo extension from the <a href="https://chromewebstore.google.com/detail/oipagoelcjekgongcpnaacincekbebnl">Chrome Web Store</a> and connect it from the NetInfo app's Setup. Every check — TLS, certificate chain, headers, CDN, timings, Export — works exactly as it does in Safari.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🔐</div>
+            <h3>Runs on Your Mac</h3>
+            <p>The extension asks the NetInfo app on your Mac to run the checks, so it needs no broad permissions: it only sees the tab you click it on, and only when you click it.</p>
+        </div>
+    </div>
+</section>
+
 <!-- PRIVACY STRIP -->
 <div class="privacy-panel">
     <div class="privacy-strip">
         <h2>Your privacy, guaranteed</h2>
-        <p>NetInfo collects no personal data, never tracks your browsing, and has no servers. All connection data stays on your device. ISP lookups use the public ipapi.co API, and the menu bar and widgets find your public IP using ipify. <a href="privacy.html">Read the privacy policy</a>.</p>
+        <p>NetInfo collects no personal data, never tracks your browsing, and has no servers. All connection data stays on your device — in Chrome too, where the extension hands each check to the NetInfo app on your Mac. ISP lookups use the public ipapi.co API, and the menu bar and widgets find your public IP using ipify. <a href="privacy.html">Read the privacy policy</a>.</p>
     </div>
 </div>
 
@@ -504,6 +522,10 @@
     <div class="faq-item">
         <h3>How do I enable NetInfo?</h3>
         <p>Launch the NetInfo app, then open Safari → Settings → Extensions and enable NetInfo. You may also need to go to Safari → Develop → Allow Unsigned Extensions if using a development build.</p>
+    </div>
+    <div class="faq-item">
+        <h3>How do I use NetInfo in Chrome, Edge, Brave or Arc?</h3>
+        <p>Install the NetInfo extension from the <a href="https://chromewebstore.google.com/detail/oipagoelcjekgongcpnaacincekbebnl">Chrome Web Store</a>, then open the NetInfo app, click the Browser extension chip under Setup and choose Connect…. When asked, select the Application Support folder that's already shown and click Connect. If you install another browser or move the app later, use Reconnect…. The extension needs the NetInfo app installed on your Mac, but the app doesn't need to be running.</p>
     </div>
     <div class="faq-item">
         <h3>The toolbar icon is not visible</h3>
