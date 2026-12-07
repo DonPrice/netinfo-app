@@ -148,16 +148,17 @@
 
 <div class="content">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 26 November 2026</p>
+    <p class="updated">Last updated: 7 December 2026</p>
 
     <div class="highlight">
-        <p><strong>Summary:</strong> NetInfo has no servers and does not collect any personal data. Your browsing activity never leaves your device. To show your public IP address and ISP, and to name the networks along a traced route, NetInfo makes lookup requests to the third-party services listed below.</p>
+        <p><strong>Summary:</strong> NetInfo has no servers and does not collect any personal data. Your browsing activity never leaves your device. To show your public IP address and ISP, to name the networks along a traced route, and when you run one of the diagnostic tools, NetInfo makes requests to the third-party services listed below.</p>
     </div>
 
     <h2>What NetInfo does</h2>
     <p>NetInfo is a browser extension for macOS — for Safari, and for Chrome, Edge, Brave and Arc — that displays technical networking information about the website currently open in your browser tab, including IP address, TLS version, certificate details, HTTP protocol, and connection timing metrics.</p>
     <p>To do this, NetInfo itself contacts the website you are viewing: one HEAD request for headers and timings, a short IPv4 and IPv6 connection test to compare the two, and a request for the site's public <code>/.well-known/security.txt</code> file. These go only to the site already open in your tab. NetInfo does not send or store cookies from these requests; it reads only cookie names and flags, never their values.</p>
     <p>NetInfo also includes an optional menu bar item, desktop widgets, and a Control Center control that show your Mac's hostname, its local and public IP addresses, your ISP, and the response time to endpoints you choose. When one of those endpoints stops responding, or when you ask, the menu bar item can trace the network route to it to show where the connection broke. The app keeps a 7-day history of those results, can show notifications you turn on, and offers Shortcuts actions.</p>
+    <p>The app window also has diagnostic tools — Connection Quality, Trace Route, a DNS test and a domain lookup — that run only when you start them. The traffic they send is described under Third-party services.</p>
 
     <h2>Chrome and other Chromium browsers</h2>
     <p>The NetInfo extension for Chrome, Edge, Brave and Arc works only together with the NetInfo app on your Mac. When you open its popup, the extension passes the address of the current tab to the NetInfo app through the browser's native messaging channel, which stays on your Mac. The app then runs exactly the same checks as the Safari extension (described above and below) and returns the results to the popup. The extension makes no network requests of its own and sends nothing to us.</p>
@@ -182,7 +183,14 @@
     <p>Response-time tests connect to the endpoints you configure in NetInfo's settings (by default, Cloudflare's 1.1.1.1). A TCP test opens and immediately closes a connection without sending any data; an HTTP test sends a single HEAD request; a DNS test sends one DNS query to the resolver you enter; a ping test sends one ICMP echo request.</p>
     <p>Traceroute sends small ICMP probes to the endpoint being traced, which the routers along the way answer. NetInfo traces automatically only after an endpoint fails three checks in a row (at most once every 10 minutes per endpoint), plus an occasional trace while things are healthy (at most once every 6 hours per endpoint) to compare against. You can turn automatic tracing off in Settings.</p>
     <p>If you add websites to the certificate watchlist in Settings, NetInfo connects to each of them about once a day to read when its certificate expires. Nothing is sent beyond a standard connection request.</p>
-    <p>To show which network each hop of a route belongs to, NetInfo looks up each hop's IP address with a DNS query to <a href="https://www.team-cymru.com/ip-asn-mapping" target="_blank" rel="noopener noreferrer">Team Cymru's IP-to-ASN service<span class="sr-only"> (opens in a new window)</span></a>, through your Mac's normal DNS resolver. Only the router addresses from the trace are looked up; no account or key is involved, and nothing else is sent.</p>
+    <p>To show which network each hop of a route belongs to, NetInfo looks up the hops' IP addresses with <a href="https://www.team-cymru.com/ip-asn-mapping" target="_blank" rel="noopener noreferrer">Team Cymru's IP-to-ASN service<span class="sr-only"> (opens in a new window)</span></a> — one query to whois.cymru.com, or DNS queries through your Mac's normal resolver if that is blocked. Only the router addresses from the trace are looked up; no account or key is involved, and nothing else is sent.</p>
+    <p><strong>Diagnostic tools.</strong> These run only when you start them in the app window, and their results stay on your Mac unless you copy or share them.</p>
+    <ul>
+        <li><strong>Connection Quality</strong> pings your router and connects to Cloudflare's 1.1.1.1 about once a second for roughly 35 seconds. For the last 15 seconds it downloads Apple's network-quality test file from mensura.cdn-apple.com (the same one macOS's <code>networkQuality</code> tool uses) to measure delay under load; the download is discarded.</li>
+        <li><strong>Trace Route</strong> traces the host you enter, as described above.</li>
+        <li><strong>DNS Test</strong> sends DNS queries to your Mac's own DNS servers and to the public resolvers you choose — Cloudflare, Google, Quad9, or an address you enter — over plain DNS, DNS-over-TLS or DNS-over-HTTPS. Those resolvers see the queries and your public IP address, as with any DNS lookup. To check whether your network intercepts DNS, it also queries two reserved test addresses (192.0.2.53 and 2001:db8::53) that only answer if something on the network redirects DNS, asks whoami.akamai.net which network answered, and may look up that network's owner at rdap.org.</li>
+        <li><strong>Does a domain resolve?</strong> looks up the domain you enter through your own resolver, Cloudflare and Google. Its email check also fetches the domain's public MTA-STS policy over HTTPS.</li>
+    </ul>
     <p>The Shortcuts actions (Get Public IP Address, Get Current ISP, Run Latency Test, Get Last Safari Site) use the same lookups described above, and run only when you run them.</p>
     <p>NetInfo does not use any analytics, advertising, or crash reporting services.</p>
 
