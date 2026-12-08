@@ -7,7 +7,7 @@
     <meta name="description" content="A Safari and Chrome extension that shows the TLS version, certificate chain, security headers, CORS policy, IP, ASN and connection timings for the page you're on — plus a menu bar item, widgets and a Control Center control for your own connection's IPs and latency.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="NetInfo — TLS, DNS & HTTP Inspector for Safari and Chrome">
-    <meta property="og:description" content="See the network and security details you'd normally dig for in cURL or Web Inspector, in one click.">
+    <meta property="og:description" content="Check a Site tests your Mac, Wi-Fi, router, DNS, provider and the site, and says where the connection breaks. Plus a TLS, DNS and HTTP inspector for Safari and Chrome.">
     <meta property="og:image" content="icon.png">
     <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/png" href="icon.png">
@@ -154,6 +154,40 @@
             line-height: 1.5;
         }
 
+        .hero .hero-secondary { font-size: 16px; max-width: 560px; }
+        .nowrap { white-space: nowrap; }
+        .hero h1 { line-height: 1.1; max-width: 14em; margin-left: auto; margin-right: auto; }
+        h1, h2, h3, h4 { text-wrap: balance; }
+        p, li { text-wrap: pretty; }
+        .feature-card h4 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+        .group-label {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin: 36px 0 14px;
+        }
+        .group-label:first-of-type { margin-top: 0; }
+        .pill {
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 6px;
+            padding: 2px 9px;
+            border-radius: 980px;
+            background: var(--accent-solid);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1.5;
+            white-space: nowrap;
+        }
+        .cta-band { text-align: center; margin-top: 56px; }
+        .cta-band p { font-size: 18px; font-weight: 600; margin-bottom: 16px; }
+        /* Links in cards and FAQ: accent is 5.5:1 on --surface */
+        .feature-card a, .faq-item a { color: var(--accent); text-decoration: underline; }
+        .faq-item p { max-width: 56ch; } /* 14px text: 56ch of "0" is ~75 average characters */
+
         /* PRIVACY STRIP */
         .privacy-panel {
             max-width: 1000px;
@@ -205,11 +239,9 @@
             line-height: 1.6;
         }
         .contact-box {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 28px;
             margin-top: 40px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
             text-align: center;
         }
         .contact-box h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
@@ -321,7 +353,7 @@
             .community-panel-inner { border-radius: 18px; }
             .discord-strip { padding: 36px 20px; }
             .support { padding: 36px 24px 40px; }
-            .contact-box { padding: 22px; }
+            .contact-box { padding-top: 22px; }
             footer { padding: 24px 20px; }
         }
     </style>
@@ -339,10 +371,74 @@
 <!-- HERO -->
 <section class="hero">
     <img class="hero-icon" src="icon.png" width="120" height="120" alt="">
-    <h1>NetInfo</h1>
-    <p>The TLS, DNS & HTTP inspector for Safari, Chrome, Edge, Brave and Arc — see the network and security details you'd normally dig for in cURL, Web Inspector, or a CORS tester, in one click. Built-in explanations mean you don't need to already know what HSTS or CSP means.</p>
-    <p>And it watches your own connection too, from the menu bar, desktop widgets, and Control Center — and when something's wrong, the app window tests your connection quality, route and DNS to find out where.</p>
+    <h1>Is it you, your <span class="nowrap">Wi-Fi</span>, your provider or the site?</h1>
+    <p>NetInfo's Check a Site tests your Mac, Wi-Fi, router, DNS, provider and the site itself, then gives a plain verdict on where the connection breaks and what to do.</p>
+    <p class="hero-secondary">It's also the TLS, DNS &amp; HTTP inspector for Safari, Chrome, Edge, Brave and Arc: the details you'd normally dig for in cURL or Web Inspector, in one click, with built-in explanations. Your own connection stays in view from the menu bar, widgets and Control Center.</p>
     <a class="btn" href="https://apps.apple.com/us/app/netinfo/id6774798311">View on the Mac App Store</a>
+</section>
+
+<!-- CHECK A SITE + ONE WINDOW (1.10) -->
+<section class="features">
+    <h2>Find out what's wrong, in one window</h2>
+    <p class="subtitle">Run one check and see where the connection breaks, with the evidence to hand to your ISP or IT.</p>
+    <img src="window.jpg" width="1600" height="1047" loading="lazy" alt="Check a Site result in the NetInfo window: the verdict &quot;Everything looks fine&quot; above the network path from This Mac to the Router, DNS, the provider, Apple and apple.com" style="display:block;width:100%;max-width:960px;height:auto;margin:0 auto 40px;border-radius:12px;box-shadow:0 8px 40px rgba(0,0,0,0.35);">
+    <h3 class="group-label">Check</h3>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="icon">🩺</div>
+            <h4>Is It Me or Them? <span class="pill">New in 1.10</span></h4>
+            <p>Check a Site walks your Mac, Wi-Fi, router, DNS, provider and the site, says where the connection breaks and what to do, and tells you when a down site is back. One click from the Safari or Chrome popup.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🚪</div>
+            <h4>Port Check <span class="pill">New in 1.10</span></h4>
+            <p>Is a port open, closed or silently dropped, over IPv4 and IPv6? For secure ports, see the TLS version and certificate too.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🛡️</div>
+            <h4>Site Security <span class="pill">New in 1.10</span></h4>
+            <p>The popup's security checks for any site you type: TLS and cipher, certificate chain, HSTS and security headers, CORS, cookies and CDN.</p>
+        </div>
+    </div>
+    <h3 class="group-label">Diagnose</h3>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="icon">📶</div>
+            <h4>Connection Quality</h4>
+            <p>Loss, jitter and latency to your router and to the internet, idle and during a download, plus your Wi-Fi signal, then a plain-English verdict on which one is struggling.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🗺️</div>
+            <h4>Trace Route</h4>
+            <p>Trace any host over IPv4 and IPv6 with each hop's network, and see where the route breaks. A trace from the menu bar opens here with one click.</p>
+        </div>
+    </div>
+    <h3 class="group-label">DNS</h3>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="icon">🧪</div>
+            <h4>DNS Test</h4>
+            <p>Compare your network's resolver with Cloudflare, Google or Quad9: speed, encrypted DNS, DNSSEC, and whether your network quietly intercepts DNS.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🔎</div>
+            <h4>Does a Domain Resolve?</h4>
+            <p>Every record type through three resolvers side by side, plus an email check: MX, SPF, DMARC, DKIM, MTA-STS, TLS-RPT and BIMI.</p>
+        </div>
+    </div>
+    <h3 class="group-label">Share &amp; shortcuts</h3>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="icon">📤</div>
+            <h4>Share the Result</h4>
+            <p>Copy any result as text or share it as an image card, ready for your ISP's support chat.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">⌨️</div>
+            <h4>Keyboard First</h4>
+            <p>⌘R runs the screen you're on. The Tools menu jumps between screens with ⌘0–⌘6.</p>
+        </div>
+    </div>
 </section>
 
 <!-- FEATURES -->
@@ -401,7 +497,7 @@
 <!-- YOUR CONNECTION (1.5.0) -->
 <section class="features">
     <h2>Your connection, at a glance</h2>
-    <p class="subtitle">New in 1.5: keep an eye on your own network without opening Safari.</p>
+    <p class="subtitle">Keep an eye on your own network without opening Safari.</p>
     <div class="feature-grid">
         <div class="feature-card">
             <div class="icon">📶</div>
@@ -429,7 +525,7 @@
 <!-- HISTORY & ALERTS (1.7) -->
 <section class="features">
     <h2>History, alerts and more</h2>
-    <p class="subtitle">New in 1.7: see what your connection did while you weren't looking.</p>
+    <p class="subtitle">See what your connection did while you weren't looking.</p>
     <div class="feature-grid">
         <div class="feature-card">
             <div class="icon">📈</div>
@@ -477,7 +573,7 @@
 <!-- CHROMIUM (1.8) -->
 <section class="features">
     <h2>Now in Chrome, Edge, Brave and Arc</h2>
-    <p class="subtitle">New in 1.8: the same popup, in your other browsers.</p>
+    <p class="subtitle">The same popup, in your other browsers.</p>
     <div class="feature-grid">
         <div class="feature-card">
             <div class="icon">🧭</div>
@@ -492,42 +588,10 @@
     </div>
 </section>
 
-<!-- ONE WINDOW (1.9) -->
 <section class="features">
-    <h2>Find out what's wrong, in one window</h2>
-    <p class="subtitle">New in 1.9: the app is one window with a sidebar, and it diagnoses your connection as well as showing it.</p>
-    <img src="window.jpg" width="1600" height="1047" loading="lazy" alt="The NetInfo window: a sidebar with Overview, History, Connection Quality, Trace Route and DNS tests, beside the Overview screen" style="display:block;width:100%;max-width:960px;height:auto;margin:0 auto 40px;border-radius:12px;box-shadow:0 8px 40px rgba(0,0,0,0.35);">
-    <div class="feature-grid">
-        <div class="feature-card">
-            <div class="icon">📶</div>
-            <h3>Connection Quality</h3>
-            <p>Loss, jitter and latency to your router and to the internet, idle and during a download, then a plain-English verdict on which one is struggling.</p>
-        </div>
-        <div class="feature-card">
-            <div class="icon">🗺️</div>
-            <h3>Trace Route</h3>
-            <p>Trace any host over IPv4 and IPv6 with each hop's network, and see where the route breaks. A trace from the menu bar opens here with one click.</p>
-        </div>
-        <div class="feature-card">
-            <div class="icon">🧪</div>
-            <h3>DNS Test</h3>
-            <p>Compare your network's resolver with Cloudflare, Google or Quad9: speed, encrypted DNS, DNSSEC, and whether your network quietly intercepts DNS.</p>
-        </div>
-        <div class="feature-card">
-            <div class="icon">🔎</div>
-            <h3>Does a Domain Resolve?</h3>
-            <p>Every record type through three resolvers side by side, plus an email check: MX, SPF, DMARC, DKIM, MTA-STS, TLS-RPT and BIMI.</p>
-        </div>
-        <div class="feature-card">
-            <div class="icon">📤</div>
-            <h3>Share the Result</h3>
-            <p>Copy any result as text or share it as an image card, ready for your ISP's support chat.</p>
-        </div>
-        <div class="feature-card">
-            <div class="icon">⌨️</div>
-            <h3>Keyboard First</h3>
-            <p>⌘R runs the screen you're on. The Tools menu jumps to Overview (⌘0), History (⌘Y), Connection Quality (⌘1), Trace Route (⌘2) and DNS Test (⌘3).</p>
-        </div>
+    <div class="cta-band">
+        <p>Know where it breaks before you call anyone.</p>
+        <a class="btn" href="https://apps.apple.com/us/app/netinfo/id6774798311">View on the Mac App Store</a>
     </div>
 </section>
 
@@ -535,7 +599,7 @@
 <div class="privacy-panel">
     <div class="privacy-strip">
         <h2>Your privacy, guaranteed</h2>
-        <p>NetInfo collects no personal data, never tracks your browsing, and has no servers. All connection data stays on your device — in Chrome too, where the extension hands each check to the NetInfo app on your Mac. ISP lookups use the public ipapi.co API, and the menu bar and widgets find your public IP using ipify. <a href="privacy.html">Read the privacy policy</a>.</p>
+        <p>NetInfo collects no personal data, never tracks your browsing, and has no servers. All connection data stays on your device — in Chrome too, where the extension hands each check to the NetInfo app on your Mac. The checks you run contact only the sites, hosts and resolvers you choose to test. ISP lookups use the public ipapi.co API, and the menu bar and widgets find your public IP using ipify. <a href="privacy.html">Read the privacy policy</a>.</p>
     </div>
 </div>
 
