@@ -341,7 +341,7 @@
     <img class="hero-icon" src="icon.png" width="120" height="120" alt="">
     <h1>NetInfo</h1>
     <p>The TLS, DNS & HTTP inspector for Safari, Chrome, Edge, Brave and Arc — see the network and security details you'd normally dig for in cURL, Web Inspector, or a CORS tester, in one click. Built-in explanations mean you don't need to already know what HSTS or CSP means.</p>
-    <p>And it watches your own connection too, from the menu bar, desktop widgets, and Control Center.</p>
+    <p>And it watches your own connection too, from the menu bar, desktop widgets, and Control Center — and when something's wrong, the app window tests your connection quality, route and DNS to find out where.</p>
     <a class="btn" href="https://apps.apple.com/us/app/netinfo/id6774798311">View on the Mac App Store</a>
 </section>
 
@@ -492,6 +492,45 @@
     </div>
 </section>
 
+<!-- ONE WINDOW (1.9) -->
+<section class="features">
+    <h2>Find out what's wrong, in one window</h2>
+    <p class="subtitle">New in 1.9: the app is one window with a sidebar, and it diagnoses your connection as well as showing it.</p>
+    <img src="window.jpg" width="1600" height="1047" loading="lazy" alt="The NetInfo window: a sidebar with Overview, History, Connection Quality, Trace Route and DNS tests, beside the Overview screen" style="display:block;width:100%;max-width:960px;height:auto;margin:0 auto 40px;border-radius:12px;box-shadow:0 8px 40px rgba(0,0,0,0.35);">
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="icon">📶</div>
+            <h3>Connection Quality</h3>
+            <p>Loss, jitter and latency to your router and to the internet, idle and during a download, then a plain-English verdict on which one is struggling.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🗺️</div>
+            <h3>Trace Route</h3>
+            <p>Trace any host over IPv4 and IPv6 with each hop's network, and see where the route breaks. A trace from the menu bar opens here with one click.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🧪</div>
+            <h3>DNS Test</h3>
+            <p>Compare your network's resolver with Cloudflare, Google or Quad9: speed, encrypted DNS, DNSSEC, and whether your network quietly intercepts DNS.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🔎</div>
+            <h3>Does a Domain Resolve?</h3>
+            <p>Every record type through three resolvers side by side, plus an email check: MX, SPF, DMARC, DKIM, MTA-STS, TLS-RPT and BIMI.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">📤</div>
+            <h3>Share the Result</h3>
+            <p>Copy any result as text or share it as an image card, ready for your ISP's support chat.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">⌨️</div>
+            <h3>Keyboard First</h3>
+            <p>⌘R runs the screen you're on. The Tools menu jumps to Overview (⌘0), History (⌘Y), Connection Quality (⌘1), Trace Route (⌘2) and DNS Test (⌘3).</p>
+        </div>
+    </div>
+</section>
+
 <!-- PRIVACY STRIP -->
 <div class="privacy-panel">
     <div class="privacy-strip">
@@ -549,7 +588,7 @@
     </div>
     <div class="faq-item">
         <h3>How do I change the endpoints or hide the menu bar item?</h3>
-        <p>Click the NetInfo item in the menu bar, then the gear → Settings. You can add or remove endpoints, change how often they're tested, turn on Launch at Login, or turn the menu bar item off.</p>
+        <p>Open NetInfo → Settings… (⌘,), or click the NetInfo item in the menu bar, then the gear → Settings. You can add or remove endpoints, change how often they're tested, turn on Launch at Login, or turn the menu bar item off.</p>
     </div>
 
     <div class="contact-box">
